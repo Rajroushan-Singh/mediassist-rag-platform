@@ -285,7 +285,8 @@ export function App() {
     async function handleSendMessage(
         content: string,
         attachmentText?: string,
-        imagePreviewUrl?: string
+        imagePreviewUrl?: string,
+        includePersonalHealthContext = false
     ) {
         let currentConvId = activeId;
 
@@ -322,7 +323,10 @@ export function App() {
         chatAbortControllerRef.current = controller;
 
         try {
-            const payload: any = { content };
+            const payload: any = {
+                content,
+                include_personal_health_context: includePersonalHealthContext,
+            };
             if (attachmentText && attachmentText.trim()) {
                 payload.attachment_text = attachmentText.trim();
             }

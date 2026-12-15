@@ -14,7 +14,6 @@ import {
     Mic,
     MicOff,
     Paperclip,
-    PhoneCall,
     Send,
     Sparkles,
     Square,
@@ -35,7 +34,12 @@ interface ChatAreaProps {
     loading: boolean;
     conversationLoading?: boolean;
     error: string;
-    onSendMessage: (content: string, attachmentText?: string, imagePreviewUrl?: string) => Promise<void>;
+    onSendMessage: (
+        content: string,
+        attachmentText?: string,
+        imagePreviewUrl?: string,
+        includePersonalHealthContext?: boolean
+    ) => Promise<void>;
     onStopAgent?: () => void;
     onCancelDocument?: () => void;
     onCreateConversation?: () => void;
@@ -73,6 +77,7 @@ export const ChatArea: React.FC<ChatAreaProps> = ({
     const [isListening, setIsListening] = useState(false);
     const [voiceStatus, setVoiceStatus] = useState("");
     const [isDragOver, setIsDragOver] = useState(false);
+    const [includePersonalHealthContext, setIncludePersonalHealthContext] = useState(false);
 
     const messagesEndRef = useRef<HTMLDivElement>(null);
     const fileInputRef = useRef<HTMLInputElement>(null);
@@ -252,13 +257,20 @@ export const ChatArea: React.FC<ChatAreaProps> = ({
         const messageToSend = input.trim() || "Please analyze this medical document/image.";
         const attachmentContent = attachedDoc?.extracted_text.trim();
         const previewUrlToSend = attachedImagePreview || undefined;
+        const includeHealthContextForThisMessage = includePersonalHealthContext;
 
         setInput("");
         setAttachedDoc(null);
         setAttachedImagePreview(null);
         setShowExtractedReview(false);
+        setIncludePersonalHealthContext(false);
 
-        await onSendMessage(messageToSend, attachmentContent, previewUrlToSend);
+        await onSendMessage(
+            messageToSend,
+            attachmentContent,
+            previewUrlToSend,
+            includeHealthContextForThisMessage
+        );
     };
 
     // Copy message to clipboard
@@ -319,8 +331,9 @@ export const ChatArea: React.FC<ChatAreaProps> = ({
     const latestEmergency = messages.some(
         (m) =>
             m.role === "assistant" &&
-            (m.content.toLowerCase().includes("immediate medical attention") ||
-                m.content.toLowerCase().includes("call 911") ||
+            (m.content.toLowerCase().includes("medical emergency") ||
+                m.content.toLowerCase().includes("immediate medical attention") ||
+                m.content.toLowerCase().includes("emergency services") ||
                 m.content.toLowerCase().includes("emergency department") ||
                 m.content.toLowerCase().includes("cardiac emergency"))
     );
@@ -391,14 +404,10 @@ export const ChatArea: React.FC<ChatAreaProps> = ({
                     <div className="callout-content">
                         <AlertTriangle size={24} className="text-red-500 flex-shrink-0" />
                         <div>
-                            <strong>CRITICAL EMERGENCY TRIAGE NOTICE</strong>
-                            <p>Symptoms discussed may require immediate urgent medical care. Do not delay.</p>
+                            <strong>URGENT MEDICAL CARE MAY BE NEEDED</strong>
+                            <p>Contact your local emergency services or go to the nearest emergency department now. Do not wait for a chat response.</p>
                         </div>
                     </div>
-                    <a href="tel:911" className="btn btn-emergency">
-                        <PhoneCall size={16} />
-                        <span>Call 911 / 112 Now</span>
-                    </a>
                 </div>
             )}
 
@@ -660,6 +669,21 @@ export const ChatArea: React.FC<ChatAreaProps> = ({
 
             {/* Input Composer Tray */}
             <div className="composer-container">
+                <div className="profile-context-optin">
+                    <label className="profile-context-toggle">
+                        <input
+                            type="checkbox"
+                            checked={includePersonalHealthContext}
+                            onChange={(event) => setIncludePersonalHealthContext(event.target.checked)}
+                            disabled={loading || documentLoading}
+                        />
+                        <span className="profile-context-copy">
+                            <strong>Use my saved health details for this message</strong>
+                            <small>Optional and off by default. Your saved profile is included only when you check this.</small>
+                        </span>
+                    </label>
+                </div>
+
                 {/* Hidden File Input */}
                 <input
                     ref={fileInputRef}

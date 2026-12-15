@@ -107,6 +107,7 @@ class MessageCreate(BaseModel):
         default=None,
         max_length=40000
     )
+    include_personal_health_context: bool = False
 
 
 class MessageResponse(BaseModel):

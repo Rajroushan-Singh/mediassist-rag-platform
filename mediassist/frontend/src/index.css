@@ -1242,12 +1242,13 @@ a {
 .emergency-callout-banner {
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: flex-start;
     padding: 12px 24px;
     background: var(--red-50);
     border-bottom: 1px solid #fecaca;
     color: var(--red-600);
     gap: 16px;
+    flex-wrap: wrap;
     animation: pulse 2s infinite ease-in-out;
 }
 
@@ -1680,6 +1681,46 @@ a {
     width: 100%;
 }
 
+.profile-context-optin {
+    margin-bottom: 10px;
+    padding: 10px 12px;
+    background: var(--slate-50);
+    border: 1px solid var(--slate-200);
+    border-radius: var(--radius-md);
+}
+
+.profile-context-toggle {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    cursor: pointer;
+}
+
+.profile-context-toggle input {
+    width: 16px;
+    height: 16px;
+    margin-top: 2px;
+    accent-color: var(--primary);
+    flex-shrink: 0;
+}
+
+.profile-context-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.profile-context-copy strong {
+    color: var(--slate-700);
+    font-size: 0.82rem;
+}
+
+.profile-context-copy small {
+    color: var(--slate-500);
+    font-size: 0.75rem;
+    line-height: 1.4;
+}
+
 .drag-active {
     outline: 2px dashed var(--primary);
     outline-offset: -8px;
@@ -1988,6 +2029,7 @@ a {
     color: var(--slate-500);
     font-size: 0.92rem;
     margin-top: 4px;
+    max-width: 680px;
 }
 
 .health-top-actions {

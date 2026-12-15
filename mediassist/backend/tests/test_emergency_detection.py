@@ -1,4 +1,4 @@
-from app.services.emergency_detection import EmergencyDetectionService
+from app.services.emergency_detection import EMERGENCY_RESPONSE, EmergencyDetectionService
 
 
 def test_detects_urgent_breathing_emergency():
@@ -19,3 +19,9 @@ def test_does_not_flag_general_headache_question():
 def test_empty_message_is_not_an_emergency_match():
     service = EmergencyDetectionService()
     assert not service.detect_emergency("   ")
+
+
+def test_emergency_fallback_uses_local_services_without_fixed_phone_numbers():
+    assert "local emergency services" in EMERGENCY_RESPONSE.lower()
+    assert "112" not in EMERGENCY_RESPONSE
+    assert "911" not in EMERGENCY_RESPONSE

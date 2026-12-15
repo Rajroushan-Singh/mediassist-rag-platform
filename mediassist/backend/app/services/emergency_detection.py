@@ -73,7 +73,6 @@ EMERGENCY_RESPONSE = """
 Please seek emergency medical care immediately.
 
 - Contact your local emergency services now.
-- In India, call 112 for emergency assistance.
 - Go to the nearest emergency department.
 - Do not wait for an online response or try home remedies first.
 

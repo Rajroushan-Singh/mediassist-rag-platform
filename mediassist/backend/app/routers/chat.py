@@ -152,15 +152,19 @@ async def send_message(
             answer = EMERGENCY_RESPONSE.strip()
         else:
             decision = context_router.route(content)
+            include_personal_context = (
+                decision.use_personal_health
+                and message_data.include_personal_health_context
+            )
             logger.info(
                 "Chat context selected (user_id=%s, rag=%s, personal=%s, attachment=%s)",
                 current_user.id,
                 decision.use_medical_rag,
-                decision.use_personal_health,
+                include_personal_context,
                 bool(attachment_context),
             )
 
-            if decision.use_personal_health:
+            if include_personal_context:
                 personal_context = health_context_service.get_user_health_context(
                     db=db,
                     user_id=current_user.id,

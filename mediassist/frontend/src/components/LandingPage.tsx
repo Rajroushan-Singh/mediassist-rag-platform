@@ -223,7 +223,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onOpenAuth }) => {
                                         </div>
                                     </div>
                                     <p className="emergency-instructions">
-                                        <strong>Call 911 or your local emergency number immediately.</strong> Sit or lie down in a safe position, loosen tight clothing, and unlock your front door for emergency responders.
+                                        <strong>Contact your local emergency services or go to the nearest emergency department now.</strong> Do not wait for an online response. Sit or lie down in a safe position and ask someone nearby to stay with you.
                                     </p>
                                 </div>
                             </div>
@@ -341,7 +341,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onOpenAuth }) => {
                     </div>
                     <div className="faq-item">
                         <h4>What happens if I enter an emergency symptom?</h4>
-                        <p>MediAssist runs a deterministic emergency classifier before generating any AI response. If acute life-threatening symptoms are detected, an immediate alert directs you to call 911/112 or visit the nearest emergency room.</p>
+                        <p>MediAssist checks for emergency symptoms before generating an AI response. If a possible emergency is detected, it urges you to contact your local emergency services or go to the nearest emergency department without delay.</p>
                     </div>
                 </div>
             </section>
@@ -376,7 +376,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onOpenAuth }) => {
                     </div>
 
                     <div className="footer-disclaimer-box">
-                        <strong>Medical Disclaimer:</strong> MediAssist is an artificial intelligence platform for general health educational purposes only. It is not a licensed healthcare provider, does not establish a doctor-patient relationship, and does not provide clinical diagnoses or individualized prescription changes. Always consult a qualified physician for medical concerns. In an emergency, dial 911 or your local emergency number immediately.
+                        <strong>Medical Disclaimer:</strong> MediAssist provides general health education only. It is not a licensed healthcare provider, does not establish a doctor-patient relationship, and does not provide clinical diagnoses or individualized prescription changes. Always consult a qualified healthcare professional for medical concerns. In a possible emergency, contact your local emergency services or go to the nearest emergency department immediately.
                     </div>
 
                     <div className="footer-bottom">

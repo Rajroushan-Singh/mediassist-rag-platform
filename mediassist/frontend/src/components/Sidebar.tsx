@@ -128,7 +128,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                         }}
                     >
                         <Activity size={18} className="text-emerald-500" />
-                        <span>My Health Profile</span>
+                        <span>Health Records</span>
                     </button>
                 </div>
 

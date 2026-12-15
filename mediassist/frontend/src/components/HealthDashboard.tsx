@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
     Activity,
     AlertCircle,
@@ -80,6 +80,12 @@ export const HealthDashboard: React.FC<HealthDashboardProps> = ({
     const [treatDate, setTreatDate] = useState("");
     const [treatNotes, setTreatNotes] = useState("");
 
+    useEffect(() => {
+        setDob(profile?.date_of_birth || "");
+        setSex(profile?.biological_sex || "");
+        setNotes(profile?.health_notes || "");
+    }, [profile]);
+
     const handleProfileSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
         await onSaveProfile(dob || null, sex || null, notes || null);
@@ -125,9 +131,9 @@ export const HealthDashboard: React.FC<HealthDashboardProps> = ({
             {/* Top Bar */}
             <header className="health-top-bar">
                 <div>
-                    <h2>Personal Health Profile</h2>
+                    <h2>Your Health Records</h2>
                     <p className="health-top-subtitle">
-                        Maintain your longitudinal medical profile for safe, personalized context during consultations.
+                        This area is optional. Chat works without a profile, and saved details are shared with the assistant only when you opt in for an individual message.
                     </p>
                 </div>
                 <div className="health-top-actions">
@@ -205,7 +211,7 @@ export const HealthDashboard: React.FC<HealthDashboardProps> = ({
                     onClick={() => setActiveTab("profile")}
                 >
                     <UserIcon size={16} />
-                    <span>Profile & Vitals</span>
+                    <span>Optional Profile</span>
                 </button>
                 <button
                     type="button"
@@ -238,15 +244,15 @@ export const HealthDashboard: React.FC<HealthDashboardProps> = ({
                 {/* 1. HEALTH PROFILE TAB */}
                 {activeTab === "profile" && (
                     <div className="health-section-card">
-                        <h3>General Health Demographics</h3>
+                        <h3>Optional Profile Details</h3>
                         <p className="card-desc">
-                            Your biological details help MediAssist evaluate relevant age and sex-specific clinical reference ranges.
+                            Add only details you are comfortable saving. These fields are optional; nothing here is sent with a chat unless you turn on “Use my saved health details” for that message.
                         </p>
 
                         <form onSubmit={handleProfileSubmit} className="health-form">
                             <div className="form-row-2">
                                 <div className="input-group">
-                                    <label htmlFor="p-dob">Date of Birth</label>
+                                    <label htmlFor="p-dob">Date of birth (optional)</label>
                                     <input
                                         id="p-dob"
                                         type="date"
@@ -257,7 +263,7 @@ export const HealthDashboard: React.FC<HealthDashboardProps> = ({
                                 </div>
 
                                 <div className="input-group">
-                                    <label htmlFor="p-sex">Biological Sex</label>
+                                    <label htmlFor="p-sex">Sex-related context (optional)</label>
                                     <select
                                         id="p-sex"
                                         value={sex}
@@ -273,11 +279,11 @@ export const HealthDashboard: React.FC<HealthDashboardProps> = ({
                             </div>
 
                             <div className="input-group">
-                                <label htmlFor="p-notes">General Medical & Allergy Notes</label>
+                                <label htmlFor="p-notes">Health notes or allergies (optional)</label>
                                 <textarea
                                     id="p-notes"
                                     rows={4}
-                                    placeholder="List any known drug allergies, dietary restrictions, baseline health context, or family history..."
+                                    placeholder="For example, a known allergy or a health detail you want to keep in your records. Avoid adding anything you do not want stored."
                                     value={notes}
                                     onChange={(e) => setNotes(e.target.value)}
                                     maxLength={5000}
@@ -290,7 +296,7 @@ export const HealthDashboard: React.FC<HealthDashboardProps> = ({
                                 className="btn btn-primary"
                                 disabled={loading}
                             >
-                                {loading ? "Saving..." : "Save Health Profile"}
+                                {loading ? "Saving..." : "Save Optional Details"}
                             </button>
                         </form>
                     </div>
